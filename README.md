@@ -12,7 +12,7 @@
   <img src="docs/media/gamecilqr_demo.gif" alt="GameCILQR C++17 Continuous Game-Theoretic Driving Demo" width="900" />
 </p>
 
-> 🎬 **[Watch / Download Full 1080p 6-Scene Demo Video (`56s` MP4)](docs/media/02_Demo_1080p_GameCILQR_EN.mp4)** · 📄 **[Read Technical Manual & 12 Legacy Bug-Fix Audit](docs/Technical_Manual_GameCILQR_and_12_Bug_Fixes.md)** · 🚀 **[Get Zero-Dependency C++17 Source (`$39` Early-Bird)](https://gumroadalbert.gumroad.com/l/gamecilqr-cpp17)**
+> 🎬 **[Watch / Download Full 1080p 6-Scene Demo Video (`56s` MP4)](docs/media/02_Demo_1080p_GameCILQR_EN.mp4)** · 📄 **[Read Technical Manual & 12 Legacy Bug-Fix Audit](docs/Technical_Manual_GameCILQR_and_12_Bug_Fixes.md)** · 🚀 **[Get Zero-Dependency C++17 Source (`$39` Launch Price)](https://gumroadalbert.gumroad.com/l/gamecilqr-cpp17)**
 
 ---
 
@@ -52,7 +52,7 @@ This public repository hosts the **technical manual, 12-defect root-cause audit,
 - Dual-mode workflow: `./run_live.sh 5` (Mode 1 live stream dark-HUD GUI) & `build_and_run.sh` / `replay_gamecilqr.py` (Mode 2 headless CSV recording, 60-run Monte-Carlo stress test, 1080p replay & MP4 export)
 - Full English LaTeX Technical Manual + bundled `reference_telemetry/` & `VIDEO_SOURCE_MANIFEST.json`
 
-👉 **[Get the Full Zero-Dependency C++17 Source Package on Gumroad — Early-Bird `$39` (Regularly `$59`)](https://gumroadalbert.gumroad.com/l/gamecilqr-cpp17)**
+👉 **[Get the Full Zero-Dependency C++17 Source Package on Gumroad — Launch Price `$39` (Regularly `$59`)](https://gumroadalbert.gumroad.com/l/gamecilqr-cpp17)**
 
 ---
 

@@ -16,6 +16,8 @@
 
 ---
 
+> 🇨🇳 **国内用户便捷获取（B站小店 · 微信/支付宝）**：欢迎前往 **[B站小店](https://b23.tv/ffNI0de)** 获取对应中文版源码包与实机资料。
+
 ## Key Engineering Breakthroughs (12 Legacy GameCILQR Bugs Fixed)
 
 After auditing legacy open-source GameCILQR implementations, we eliminated 12 high-severity numerical and architectural bugs (fully documented in the [Technical Manual](docs/Technical_Manual_GameCILQR_and_12_Bug_Fixes.md)):
@@ -60,3 +62,5 @@ This public repository hosts the **technical manual, 12-defect root-cause audit,
 - 🧭 **[3D Spatiotemporal DP + Exact AL-iLQR (3-Language Flagship)](https://github.com/VictorLiu0725/spatiotemporal-dp-al-ilqr-benchmark)** — C++17 + Pure NumPy + 0-Toolbox MATLAB hierarchical planner (`<= 0.5 mm` stop line, `>200 Hz`, [Gumroad `$39`](https://gumroadalbert.gumroad.com/l/dp-al-ilqr-3lang))
 - 🔍 **[PNC-Diag MCP (Open-Source ROS 2 / MCAP / DB3 Bag Diagnostics)](https://github.com/VictorLiu0725/pnc-diag-mcp)** — Offline First-Domino root-cause diagnosis for ROS 2 / Nav2 / Autoware ([Pro Edition `$39`](https://gumroadalbert.gumroad.com/l/pnc-diag-pro))
 - 🛠️ **[Autonomy Debug Agent Skill (`$0+` Free / PWYW)](https://gumroadalbert.gumroad.com/l/autonomy-debug)** — 73-file evidence-gated ROS 2 / Nav2 / SLAM debugging skill for Claude Code, Codex, and Gemini
+
+> 🇨🇳 **国内用户便捷获取（B站小店 · 微信/支付宝）**：欢迎前往 **[B站小店](https://b23.tv/ffNI0de)** 获取对应中文版源码包与实机资料。

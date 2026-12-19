@@ -1,66 +1,84 @@
-# GameCILQR: C++17 Zero-Dependency Continuous Game-Theoretic Autonomous Driving Planner (Showcase & Audit)
+# Contingency AL-iLQGames v2.0 (GameCILQR v2): Coupled Feedback Nash Differential Game Planner in Pure C++17 (Showcase & Benchmark)
 
-[![Get Full C++17 Source Code](https://img.shields.io/badge/Gumroad-Full%20C%2B%2B17%20Source%20%2439%20(Early--Bird)-38bdf8?style=for-the-badge&logo=gumroad&logoColor=white)](https://gumroadalbert.gumroad.com/l/gamecilqr-cpp17)
-[![C++17 Zero Deps](https://img.shields.io/badge/C%2B%2B17%20STL-ZERO%20External%20Libs-00599C?style=for-the-badge&logo=cplusplus)](https://gumroadalbert.gumroad.com/l/gamecilqr-cpp17)
-[![Speed](https://img.shields.io/badge/Step%20Time-0.079--0.107%20ms-10b981?style=for-the-badge)](https://gumroadalbert.gumroad.com/l/gamecilqr-cpp17)
-[![Stress Test](https://img.shields.io/badge/Monte--Carlo-60%2F60%20Zero%20Collisions-22c55e?style=for-the-badge)](https://gumroadalbert.gumroad.com/l/gamecilqr-cpp17)
+[![Get Full C++17 v2.0 Source](https://img.shields.io/badge/Gumroad-C%2B%2B17%20v2.0%20Source%20%2439%20Launch-38bdf8?style=for-the-badge&logo=gumroad&logoColor=white)](https://gumroadalbert.gumroad.com/l/gamecilqr-cpp17)
+[![Pure C++17 STL](https://img.shields.io/badge/C%2B%2B17%20STL-ZERO%20Eigen%20%2F%20CasADi%20%2F%20IPOPT-00599C?style=for-the-badge&logo=cplusplus)](https://gumroadalbert.gumroad.com/l/gamecilqr-cpp17)
+[![Strict No-Shield](https://img.shields.io/badge/Strict%20No--Shield-60%2F60%20Zero%20Collisions-22c55e?style=for-the-badge)](https://gumroadalbert.gumroad.com/l/gamecilqr-cpp17)
+[![CTest Gates](https://img.shields.io/badge/CTest-14%20Internal%20Checks%20PASS-10b981?style=for-the-badge)](https://gumroadalbert.gumroad.com/l/gamecilqr-cpp17)
 [![Free ROS 2 Skill](https://img.shields.io/badge/Free%20Bonus-ROS%202%20Debug%20Skill%20(%240%2B)-8b5cf6?style=for-the-badge)](https://gumroadalbert.gumroad.com/l/autonomy-debug)
 
-> **Real-Time Continuous Differential Game Planning in Pure C++17 STL (`0.08 ms/step`, ~30× faster than legacy baselines):** Combining **Online 2D Continuous Bayesian K-Level Opponent Belief Filtering**, **2-Round Synchronous Iterative Best Response (IBR)**, and **Convex Augmented-Lagrangian CILQR** with **coupled RK2 midpoint analytical Jacobians** across 6 closed-loop interactive driving scenarios.
+> **v2.0 Major Upgrade (from single-agent IBR to true Coupled Feedback Nash + Shared-Prefix Contingency Tree):** Implemented in **100% Pure C++17 STL** (zero Eigen, CasADi, IPOPT, or ROS). With ~130 lines of hardcoded lateral-yield heuristics deleted and the external safety shield turned off (`--strict-planner`), it passes **6/6 nominal** and **60/60 Monte Carlo runs** with **0 collisions** and **0 ego infeasibilities** (`EgoMs 2.97–26.77 ms`, `Fleet P95 < 93 ms`).
 
 <p align="center">
-  <img src="docs/media/gamecilqr_demo.gif" alt="GameCILQR C++17 Continuous Game-Theoretic Driving Demo" width="900" />
+  <img src="docs/media/gamecilqr_demo.gif" alt="Contingency AL-iLQGames v2.0 C++17 Coupled Feedback Nash Demo" width="900" />
 </p>
 
-> 🎬 **[Watch / Download Full 1080p 6-Scene Demo Video (`56s` MP4)](docs/media/02_Demo_1080p_GameCILQR_EN.mp4)** · 📄 **[Read Technical Manual & 12 Legacy Bug-Fix Audit](docs/Technical_Manual_GameCILQR_and_12_Bug_Fixes.md)** · 🚀 **[Get Zero-Dependency C++17 Source (`$39` Launch Price)](https://gumroadalbert.gumroad.com/l/gamecilqr-cpp17)**
+> 🎬 **[Watch / Download Full 1080p v2.0 6-Scene Demo (MP4)](docs/media/02_Demo_1080p_GameCILQR_EN.mp4)** · 📄 **[v1.0 Legacy 12-Bug Audit Reference](docs/Technical_Manual_GameCILQR_and_12_Bug_Fixes.md)** · 🚀 **[Get Pure C++17 v2.0 Source (`$39` Launch Price)](https://gumroadalbert.gumroad.com/l/gamecilqr-cpp17)**
 
 ---
 
 > 🇨🇳 **国内用户便捷获取（B站小店 · 微信/支付宝）**：欢迎前往 **[B站实机演示](https://www.bilibili.com/video/BV1L6ywzfEW7/) · [B站小店](https://b23.tv/ffNI0de)** 获取对应中文版源码包与实机资料。
 
-## Key Engineering Breakthroughs (12 Legacy GameCILQR Bugs Fixed)
+## Why v2.0 Replaced Single-Agent IBR + Hardcoded Yield Rules
 
-After auditing legacy open-source GameCILQR implementations, we eliminated 12 high-severity numerical and architectural bugs (fully documented in the [Technical Manual](docs/Technical_Manual_GameCILQR_and_12_Bug_Fixes.md)):
-1. **Zero Third-Party C++ Dependencies:** Stripped 7 heavy libraries (`Eigen3`, hardcoded `fmt`, `yaml-cpp`, `spdlog`, `OpenMP`, `Python3-dev`, `matplotlibcpp`). Hand-crafted fixed `5×5 / 2×2` analytical algebra compiles cleanly under `-Wall -Wextra -Wpedantic -O3` in `< 2 s` and solves in **`0.079–0.107 ms/step`**.
-2. **Coupled 2nd-Order Midpoint (RK2) Analytical Jacobians:** Replaces decoupled 1st-order Euler linearization (where $\partial(p_x,p_y)/\partial a = 0$ and $\partial\psi/\partial\dot\delta = 0$), removing a full step of control lag.
-3. **Convex Augmented Lagrangian vs. Vanishing Sigmoid Barriers:** Eliminates flat gradients under deep penetration while guaranteeing PSD Gauss–Newton Hessians, exact $\pm\pi$ heading wraparound (`NormalizeAngle`), and clamped open-curve Frenet projection.
-4. **Online 2D Continuous Bayesian Belief Filtering:** Infers opponent policy (`Level-0` stubborn vs. `Level-1` reactive) from **both velocity and 2D lateral nudge residuals**—detecting cooperative lateral yields (`+0.42 m` zipper shift in S4, `-1.15 m` curb pull-over in S5).
+When we stripped ~130 lines of hardcoded lateral-yield heuristics (such as legacy S4/S5 fixed `-1.15 m` shift rules) and disabled the external safety shield on the v1.0 single-agent Iterated Best Response (IBR) solver, IBR broke down immediately: **only 3/6 scenarios passed, with 53 collision steps**.
+
+**Contingency AL-iLQGames v2.0** solves the real coupled multi-agent differential game in **Pure C++17 STL**:
+
+1. **True `5M` Joint-State Coupled Feedback Nash Riccati + Coupled Box Active-Set KKT:** Solves the `2M × 2M` coupled linear Nash system at every backward step. A single-pass clamp misses interior-to-bound jumps and asymmetric coupled blocks can cycle when the matrix is not a P-matrix; v2.0 runs a coupled active-set loop with cycling detection that escalates Levenberg–Marquardt regularization automatically (verified by CTest check #13).
+2. **`0.5 s` Shared-Prefix Dual-Branch Contingency Tree:** Solves the `(4M - 2) × (4M - 2)` coupled shared-prefix system over `k_b = 5` steps so ego's immediate controls stay jointly feasible against both aggressive (`p0`) and cooperative (`p1`) opponent hypotheses before branching smoothly.
+3. **Emergent Passing & Multi-Homotopy Detour (Zero Hardcoded Nudge Rules):** S5 narrow-road courtesy passing emerges directly from coupled Nash gradients (`0.65 m` OBB clearance, **`+18%` wider** than v1.0's hardcoded `0.55 m`); S6 enumerates left/right construction-barrier homotopies without `nudge_sign` hints (`11.8 s` vs `21.9 s`, **`-46.1%` faster** and wider `0.82 m > 0.71 m`).
+4. **Type-Level Observation Isolation (`ObservedAgent`) + Decoupled Matched-Nash Bayesian Belief:** Compiler-enforced boundary prevents peeking at opponent private parameters (CTest poisoning diff = `0.000000`), while decoupled matched-Nash likelihoods cleanly identify opponent types (`S2 V1: 98% L1`; `S6 V1: 98% L0 / V2: 98% L1 / V3: 93% L0`).
 
 ---
 
-## Six Interactive Continuous-Game Driving Scenes & 60-Run Audit
+## Verified v2.0 Benchmarks (`--strict-planner`, Zero Safety Shield, GCC `-O3`)
 
 <p align="center">
-  <img src="docs/media/03_6Scenes_Overview_EN.png" alt="GameCILQR 6 Interactive Driving Scenes Overview" width="900" />
+  <img src="docs/media/03_6Scenes_Overview_EN.png" alt="Contingency AL-iLQGames v2.0 Six Interactive Driving Scenes Overview" width="900" />
 </p>
 
-| Scene | Environment | Ego Mode | Time (s) | Avg Speed (m/s) | Exact SAT MinGap (m) | Coll | Max YawRate (°/s) | Max LatAcc (m/s²) | Max Lateral Nudge (m) | C++17 Step (ms) | Final 2D Bayesian Belief `[P(L0), P(L1)]` |
-| :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
-| **S1** | Unprotected Left Turn | CILQR-L1 | 13.3 | 6.04 | 3.23 | **0** | 19.8 | 1.74 | 0.26 | **0.079** | `Fixed(CILQR-L1)` |
-| **S2** | Intersection Deadlock Resolution | AdaptGC | 14.7 | 6.89 | 4.99 | **0** | 20.2 | 1.83 | 0.27 | **0.102** | `V1:[0.07, 0.93]` |
-| **S3** | Crossing 3-Car Mixed Platoon | AdaptGC | 19.6 | 5.68 | 4.17 | **0** | 20.6 | 1.88 | 0.27 | **0.098** | `V2:[0.04, 0.96]` |
-| **S4** | Forced Highway Zipper Merge | AdaptGC | 11.5 | 11.91 | 1.70 | **0** | 6.0 | 1.36 | 0.08 | **0.084** | `V2:[0.17, 0.83]` |
-| **S5** | Narrow-Road Parked-Truck Bypass | AdaptGC | 11.9 | 6.82 | 0.55 | **0** | 8.6 | 1.17 | **2.43** | **0.092** | `V1:[0.39, 0.61]` |
-| **S6** | 4-Way Intersection + Construction | AdaptGC | 21.9 | 3.68 | 0.71 | **0** | 23.7 | 1.88 | **2.57** | **0.107** | `V1:[0.88,0.12] V2:[0.07,0.93] V3:[0.91,0.09]` |
+### 3-Generation Strict Ablation (No External Safety Shield)
 
-> **60-Run Randomized Monte-Carlo Stress Test:** `60 / 60 (100.0%)` zero-collision completion (`MinGap >= 0.54 m`, Ego `MaxYr <= 23.7°/s`, `MaxAy <= 1.90 m/s²`, all NPCs `MaxYr <= 10.9°/s`, audited independently via exact 4-axis 2D OBB SAT).
+| Solver Generation | Strict Pass | Collision Steps | Ego Infeasibilities | Active Constraint Violation (`ActViol`) | Runtime (`EgoMs` / `Fleet P95`) |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **v1.0 IBR Baseline** *(no rules, no shield)* | `3 / 6` | **53** | — | — | S2 deadlocks 28 s, S3 51 coll, S5 truck scrape |
+| **Coupled Nash MAP** *(single branch)* | `6 / 6` | `0` | `1` | `1.422` | Single-intent commitment under uncertainty |
+| **Contingency AL-iLQGames v2.0 (Nominal)** | **`6 / 6`** | **`0`** | **`0`** | **`<= 0.110`** | **`2.97–26.77 ms` / `12.40–92.22 ms`** |
+
+### Stress & Verification Summary
+- **60-Round Monte Carlo (`--strict-planner`):** **`60 / 60` zero collisions**, **`EgoInf = 0`**, **`ActViol <= 0.171 (< 0.18)`**, **`RdBr <= 0.250`**, `Fleet P95 <= 90.03 ms`.
+- **Strong Observation Noise (`0.40 m` pos + `0.20 m/s` vel, Strict):** **`6 / 6` zero collisions** (only `3` steps in S5 smoothly handled by deterministic friction-circle MRM).
+- **Automated Regression Suite:** **1 CTest suite passing (14 internal checks)** covering observation isolation, coupled KKT active-set cycling recovery, and OBB SDF gradients.
+
+### Honest Capability Boundaries
+- Computes a finite-iteration local Feedback Nash approximation (not a global equilibrium solver) and reports terminal unregularized KKT residuals (`S1–S5 NashR 0.003–0.655`, dense 4-car `S6 mean 3.252`).
+- Low-probability (`p < 0.12`) branches in 60-round MC may retain `AllViol <= 0.788`; under `0.40 m` observation noise, subtle S2 yielding can be masked (`OppBr = 0.803`).
+- Uses a 5-state kinematic bicycle + friction-circle AL model with soft quadratic jerk penalties rather than hard jerk bounds.
 
 ---
 
 ## What Is Included in the Full Commercial Source Package
 
-This public repository hosts the **technical manual, 12-defect root-cause audit, benchmark summary, and visual demos**. The complete buildable C++17 package (`GameCILQR_CPP17_6Scenes_EN_v1.0.zip`) includes:
-- Pure C++17 STL source (`CMakeLists.txt`, `include/gamecilqr/`, `src/`) — compiles in `< 2 s` with zero external libraries
-- Dual-mode workflow: `./run_live.sh 5` (Mode 1 live stream dark-HUD GUI) & `build_and_run.sh` / `replay_gamecilqr.py` (Mode 2 headless CSV recording, 60-run Monte-Carlo stress test, 1080p replay & MP4 export)
-- Full English LaTeX Technical Manual + bundled `reference_telemetry/` & `VIDEO_SOURCE_MANIFEST.json`
+This public repository hosts the **architecture overview, benchmarks, and showcase media**. The full buildable package (`Contingency_AL_iLQGames_v2_0_CPP17_6Scenes_EN.zip`, Commercial Single-Seat License) includes:
+- 100% Pure C++17 STL source (`CMakeLists.txt`, headers, solver, 14-check CTest suite) — **zero third-party C++ libraries**
+- Dual visualization workflow: Mode 1 live streaming GUI (`./run_live.sh 5`) & Mode 2 1080p dual-branch offline replay (`replay_gamecilqr.py`)
+- Full ablation harness (`tests/benchmark_game_ablations.py`) to reproduce 3-generation ablations, 60-round MC, and noise stress locally
 
-👉 **[Get the Full Zero-Dependency C++17 Source Package on Gumroad — Launch Price `$39`](https://gumroadalbert.gumroad.com/l/gamecilqr-cpp17)**
+👉 **[Get Pure C++17 v2.0 Source on Gumroad — Launch Price `$39`](https://gumroadalbert.gumroad.com/l/gamecilqr-cpp17)**
 
 ---
 
 ## Related Autonomous Driving & Robotics Tools
-- 🧭 **[3D Spatiotemporal DP + Exact AL-iLQR (3-Language Flagship)](https://github.com/VictorLiu0725/spatiotemporal-dp-al-ilqr-benchmark)** — C++17 + Pure NumPy + 0-Toolbox MATLAB hierarchical planner (`<= 0.5 mm` stop line, `>200 Hz`, [Gumroad `$39`](https://gumroadalbert.gumroad.com/l/dp-al-ilqr-3lang))
-- 🔍 **[PNC-Diag MCP (Open-Source ROS 2 / MCAP / DB3 Bag Diagnostics)](https://github.com/VictorLiu0725/pnc-diag-mcp)** — Offline First-Domino root-cause diagnosis for ROS 2 / Nav2 / Autoware ([Pro Edition `$39`](https://gumroadalbert.gumroad.com/l/pnc-diag-pro))
-- 🛠️ **[Autonomy Debug Agent Skill (`$0+` Free / PWYW)](https://gumroadalbert.gumroad.com/l/autonomy-debug)** — 73-file evidence-gated ROS 2 / Nav2 / SLAM debugging skill for Claude Code, Codex, and Gemini
+
+| Project | Highlights | Links |
+|---|---|---|
+| **Belief-Space K-Level MCTS v2.0 (C++17)** | Zero-dep C++17 belief-space discrete game planner, `P_coll<=1%` + CVaR, 20 CTest gates, `60/60` strict 0 coll | [Source ($29)](https://gumroadalbert.gumroad.com/l/belief-klevel-mcts-v2-cpp17) |
+| **Bayesian EUDM v2.0 (3-Lang, 6 Scenes)** | DCP-Tree + Multi-Corridor CFB (8 joint worlds), `0.53–1.88 ms` 4T C++17 + NumPy + 0-Toolbox MATLAB | [GitHub Showcase](https://github.com/VictorLiu0725/eudm-ros-free-behavior-planner) · [Source ($39)](https://gumroadalbert.gumroad.com/l/eudm-behavior-planner-3lang) |
+| **Bayesian MPDM v4.6 (3-Lang, 6 Scenes)** | Windowed Bayesian intent + up to 16 joint worlds + 10s brake-stop + signals/peds, 156 stress runs 0 coll | [Source ($39)](https://gumroadalbert.gumroad.com/l/bayesian-mpdm-3lang) |
+| **3D Spatiotemporal DP + AL-iLQR (3-Lang)** | 5-State RK4 (`7.71e-10`), `<= 0.5 mm` stop-line accuracy, >200 Hz C++17 + NumPy + MATLAB | [GitHub Showcase](https://github.com/VictorLiu0725/spatiotemporal-dp-al-ilqr-benchmark) · [Source ($39)](https://gumroadalbert.gumroad.com/l/dp-al-ilqr-3lang) |
+| **AL-SQP NMPC (Drone + Vehicle, 3-Lang)** | Zero-solver C++17 + NumPy + 0-Toolbox MATLAB (`0.22–1.00 ms/step`) | [GitHub Showcase](https://github.com/VictorLiu0725/nmpc-al-sqp-quadrotor-vehicle) · [Source ($39)](https://gumroadalbert.gumroad.com/l/nmpc-al-sqp-3lang) |
+| **Vehicle Dynamics MPC & Tube-MPC (14-in-1)** | Zero-OSQP `2.2 us/step` C++17, `-81.5%` wet+crosswind RMS + 12 Progressive MPC Labs | [GitHub Showcase](https://github.com/VictorLiu0725/vehicle-dynamics-tube-mpc-cpp17) · [Source ($39)](https://gumroadalbert.gumroad.com/l/vehicle-tube-mpc-cpp17) |
+| **PNC-Diag MCP (OSS + Pro)** | Offline ROS 2 `.mcap`/`.db3` First-Domino root-cause diagnosis (`uvx pnc-diag-mcp`) | [GitHub OSS](https://github.com/VictorLiu0725/pnc-diag-mcp) · [Pro ($39)](https://gumroadalbert.gumroad.com/l/pnc-diag-pro) |
+| **Autonomy Debug (Agent Skill)** | **FREE ($0+ PWYW)** — 73-file evidence-gated ROS 2 / Nav2 / SLAM debugging skill | [Free Download ($0+)](https://gumroadalbert.gumroad.com/l/autonomy-debug) |
 
 > 🇨🇳 **国内用户便捷获取（B站小店 · 微信/支付宝）**：欢迎前往 **[B站实机演示](https://www.bilibili.com/video/BV1L6ywzfEW7/) · [B站小店](https://b23.tv/ffNI0de)** 获取对应中文版源码包与实机资料。

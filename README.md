@@ -3,7 +3,7 @@
 [![Pure C++17 STL](https://img.shields.io/badge/C%2B%2B17%20STL-ZERO%20Eigen%20%2F%20CasADi%20%2F%20IPOPT-00599C?style=for-the-badge&logo=cplusplus)](#runtime-environment)
 [![Strict No-Shield](https://img.shields.io/badge/Strict%20No--Shield-60%2F60%20Zero%20Collisions-22c55e?style=for-the-badge)](#verified-benchmarks)
 [![CTest Gates](https://img.shields.io/badge/CTest-14%20Internal%20Checks%20PASS-10b981?style=for-the-badge)](#verified-benchmarks)
-[![Source ZIP on Gumroad](https://img.shields.io/badge/Source%20ZIP-%2439%20on%20Gumroad-38bdf8?style=for-the-badge&logo=gumroad&logoColor=white)](https://gumroadalbert.gumroad.com/l/gamecilqr-cpp17)
+[![Source ZIP on Gumroad](https://img.shields.io/badge/Source%20ZIP-%2439%20on%20Gumroad-38bdf8?style=for-the-badge&logo=gumroad&logoColor=white)](https://gum.co/u/amrswyi8)
 
 > **Architecture, Benchmark & Pre-Purchase Evaluation Repository:** Pure **C++17 STL** implementation of **Coupled Feedback Nash AL-iLQGames + `0.5 s` Shared-Prefix Contingency Tree** (zero Eigen, CasADi, IPOPT, or ROS). With ~130 lines of hardcoded lateral-yield heuristics deleted and external safety shields turned off (`--strict-planner`), it passes **6/6 nominal** and **60/60 Monte Carlo runs** with **0 collisions** and **0 ego infeasibilities** (`EgoMs 2.97–26.77 ms`, `Fleet P95 < 93 ms`).
 
@@ -21,7 +21,7 @@
 | **Runtime Environment** | Pure C++17 STL (zero Eigen, CasADi, IPOPT, or ROS) + optional Python replay/GUI ([exact requirements](#runtime-environment)) |
 | **Delivery Package** | `Contingency_AL_iLQGames_v2_0_CPP17_6Scenes_EN.zip` — full C++17 solver, 14-check CTest suite, 3-generation ablation harness & live GUI ([file layout](#whats-included)) |
 | **License Scope** | Commercial Single-Seat License for individual R&D, internal prototyping, and benchmarking ([full terms](#license-scope)) |
-| **Full Source Package** | **[Get Contingency AL-iLQGames v2.0 Source ZIP on Gumroad (`$39` one-time, lifetime access)](https://gumroadalbert.gumroad.com/l/gamecilqr-cpp17)** |
+| **Full Source Package** | **[Get Contingency AL-iLQGames v2.0 Source ZIP on Gumroad (`$39` one-time, lifetime access)](https://gum.co/u/amrswyi8)** |
 
 ---
 
@@ -99,7 +99,7 @@ The source package is licensed under a **Commercial Single-Seat License** (one-t
 
 ### Get the Pure C++17 v2.0 Source Package
 
-**[Download Contingency AL-iLQGames v2.0 Source ZIP on Gumroad (`$39` one-time purchase)](https://gumroadalbert.gumroad.com/l/gamecilqr-cpp17)**
+**[Download Contingency AL-iLQGames v2.0 Source ZIP on Gumroad (`$39` one-time purchase)](https://gum.co/u/amrswyi8)**
 
 *Technical notes & related write-ups: [victorliu0725.github.io](https://victorliu0725.github.io/)*
 
